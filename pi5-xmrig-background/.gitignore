@@ -1,0 +1,18 @@
+# Local secrets / user-specific config
+.env
+*.env
+*.env.local
+
+# Runtime state
+logs/
+run/
+
+# Binaries / build outputs
+xmrig
+*.out
+*.log
+
+# OS/editor noise
+.DS_Store
+.vscode/
+

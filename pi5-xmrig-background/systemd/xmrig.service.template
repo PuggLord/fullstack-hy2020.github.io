@@ -1,0 +1,31 @@
+[Unit]
+Description=XMRig miner (background) with RandomX no-NUMA fix
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# Installed by scripts/install-service.sh
+WorkingDirectory=__INSTALL_DIR__
+
+# User-specific values live here (not in the unit file):
+# XMRIG_BIN, POOL, WALLET, RIG_ID, THREADS, EXTRA_ARGS, ...
+EnvironmentFile=/etc/xmrig.env
+
+# Ensure the miner runs as an unprivileged user.
+User=__RUN_AS_USER__
+Group=__RUN_AS_USER__
+
+ExecStart=/usr/bin/env bash __INSTALL_DIR__/scripts/start.sh --foreground --env-file /etc/xmrig.env
+ExecStop=/usr/bin/env bash __INSTALL_DIR__/scripts/stop.sh --env-file /etc/xmrig.env
+
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
